@@ -1,6 +1,7 @@
 const { BrowserWindow, session } = require('electron');
 const path = require('path');
 const { ASSETS } = require('../../config/constants');
+const { attachNetflixGenres } = require('../services/NetflixGenres');
 
 class WindowManager {
   constructor(ctx) {
@@ -68,6 +69,7 @@ class WindowManager {
     this.setUserAgent(win);
 
     this.trackWindowState(win, 'main');
+    attachNetflixGenres(win.webContents, logger);
 
     win.once('ready-to-show', () => {
       win.show();
